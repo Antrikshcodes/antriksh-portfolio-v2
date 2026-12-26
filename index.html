@@ -7,8 +7,8 @@
   <meta name="description" content="Antriksh — builder of intelligent software and physical things.">
   <title>Antriksh — Builder in Motion</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
-  <link rel="preload" as="image" href="./images/hero-front.png">
-  <link rel="preload" as="image" href="./images/hero-rider.png">
+  <link rel="preload" as="image" href="./images/hero-front.png?v=2">
+  <link rel="preload" as="image" href="./images/hero-rider.png?v=2">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Kaushan+Script&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -353,7 +353,7 @@
       <div class="row solid"><span>I LEARN BY BUILDING WHAT I WISH EXISTED ·&nbsp;</span><span>I LEARN BY BUILDING WHAT I WISH EXISTED ·&nbsp;</span></div>
     </div>
     <div class="name-lockup" aria-hidden="true"><h1>ANTRIK<span class="outline">SH</span></h1></div>
-    <div class="figure" id="figure"><img id="front" alt="Antriksh in a navy pinstripe suit" src="./images/hero-front.png"><canvas id="reveal" aria-hidden="true"></canvas></div>
+    <div class="figure" id="figure"><img id="front" alt="Antriksh in a navy pinstripe suit" src="./images/hero-front.png?v=2"><canvas id="reveal" aria-hidden="true"></canvas></div>
     <p class="micro-copy"><strong>SOFTWARE × REAL WORLD</strong>Building useful things at the edge of AI, code &amp; robotics.</p>
     <p class="hint"><i aria-hidden="true"></i><span id="hintText">Move to suit up</span></p>
     <a class="tag" href="#work">SCROLL TO WORK <span aria-hidden="true">↓</span></a>
@@ -512,7 +512,7 @@
       let coarse = false, W = 1, H = 1, dpr = 1;
       let frontReady = false, backReady = false, last = null, lastMove = 0, autoT = 0, autoLast = null;
       const back = new Image();
-      back.src = './images/hero-rider.png';
+      back.src = './images/hero-rider.png?v=2';
       back.addEventListener('load', () => { backReady = true; });
       if (back.complete && back.naturalWidth) backReady = true;
 
