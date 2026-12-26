@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="20" x2="1080" y2="1380" gradientUnits="userSpaceOnUse"><stop stop-color="#0b1812"/><stop offset="1" stop-color="#101114"/></linearGradient>
+    <linearGradient id="acc" x1="216" y1="293" x2="879" y2="881" gradientUnits="userSpaceOnUse"><stop stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+    <filter id="glow" x="255" y="125" width="690" height="550" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="90"/></filter>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1200v1400H0z"/>
+  <circle cx="605" cy="385" r="240" fill="#059669" opacity=".2" filter="url(#glow)"/>
+  <g opacity=".14" stroke="#d5e2e2"><path d="M76 0v1400M1124 0v1400M0 108h1200M0 1292h1200"/><path d="M115 0v1400M1085 0v1400" stroke-dasharray="4 14"/></g>
+  <g transform="translate(86 84)">
+    <text x="0" y="24" fill="#34d399" font-family="monospace" font-size="14" letter-spacing="3">RUVON STUDIO · CLIENT DEMO</text>
+    <text x="1024" y="24" text-anchor="end" fill="#9eb3af" font-family="monospace" font-size="13" letter-spacing="2">HOSPITALITY</text>
+  </g>
+  <text x="85" y="267" fill="#f2f5f3" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-4">Heritage taste.</text>
+  <text x="85" y="357" fill="url(#acc)" font-family="Arial,sans-serif" font-size="80" font-weight="700" letter-spacing="-4">Modern craft.</text>
+  <text x="91" y="416" fill="#aab6b5" font-family="Arial,sans-serif" font-size="21">Restaurant presentation demo blending dhaba roots with luxury dining.</text>
+  <rect x="84" y="476" width="1032" height="577" rx="30" fill="#181a1f" stroke="#34d399" stroke-opacity=".32"/>
+  <text x="126" y="538" fill="#d7dde0" font-family="monospace" font-size="14" letter-spacing="3">NEELKANTH DHABA · SHOWCASE</text>
+  <circle cx="1037" cy="532" r="6" fill="#34d399"/>
+  <text x="1018" y="538" text-anchor="end" fill="#34d399" font-family="monospace" font-size="12" letter-spacing="2">CLIENT DEMO</text>
+  <rect x="125" y="580" width="950" height="120" rx="18" fill="#121418" stroke="#ffffff" stroke-opacity=".1"/>
+  <circle cx="172" cy="640" r="10" fill="#34d399"/>
+  <text x="206" y="647" fill="#f2f5f3" font-family="Arial,sans-serif" font-size="24" font-weight="600">Deep forest green &amp; gold editorial UI</text>
+  <rect x="125" y="724" width="950" height="120" rx="18" fill="#121418" stroke="#ffffff" stroke-opacity=".1"/>
+  <circle cx="172" cy="784" r="10" fill="#34d399" fill-opacity=".75"/>
+  <text x="206" y="791" fill="#f2f5f3" font-family="Arial,sans-serif" font-size="24" font-weight="600">Curated menu &amp; dining story sections</text>
+  <rect x="125" y="868" width="950" height="120" rx="18" fill="#121418" stroke="#ffffff" stroke-opacity=".1"/>
+  <circle cx="172" cy="928" r="10" fill="#34d399" fill-opacity=".5"/>
+  <text x="206" y="935" fill="#f2f5f3" font-family="Arial,sans-serif" font-size="24" font-weight="600">Smooth Framer Motion page transitions</text>
+  <text x="86" y="1200" fill="#9eaeaa" font-family="monospace" font-size="14" letter-spacing="3">REACT · FRAMER MOTION · BRANDING</text>
+  <text x="1115" y="1200" text-anchor="end" fill="#34d399" font-family="monospace" font-size="14" letter-spacing="2">22 / 23</text>
+</svg>

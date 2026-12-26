@@ -19,13 +19,6 @@ export default defineConfig({
       input: {
         main: resolve(rootDir, 'index.html'),
         projects: resolve(rootDir, 'projects.html')
-      },
-      output: {
-        manualChunks: {
-          three: ['three'],
-          'react-three': ['@react-three/fiber', '@react-three/drei'],
-          vendor: ['react', 'react-dom', 'lucide-react']
-        }
       }
     }
   }

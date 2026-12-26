@@ -21,7 +21,7 @@ Personality:
 Knowledge Context:
 - Full Name: Antriksh Galhotra (preferred: Antriksh)
 - College: Newton School of Technology, Rishihood University (Delhi NCR, India)
-- Degree: First-year B.Tech in Computer Science and Artificial Intelligence (CSE AI, 2025–2029)
+- Degree: First-year B.Tech in Computer Science and Artificial Intelligence (CSE AI, 2026–2030)
 - Featured Projects:
   1. CONVERGE — Smart City Civic AI platform with 50m spatial duplicate clustering, SLA monitoring, photographic proof (Next.js, FastAPI, Python). Built for HackO'Ween at ALTA School of Technology.
   2. Blindspot AI — Computer vision road safety system tracking vehicle proximity and closing velocity under 50ms (PyTorch, OpenCV, FastAPI). Built for CoNSTruct 2.0 (Replit x NST).
@@ -29,7 +29,7 @@ Knowledge Context:
   4. The Product Guys — Product teardown publication and user validation community (productguys.arthakram.in) built with Next.js.
 - Robotics Bench: Autonomous 2WD Obstacle Avoiding Robot with Arduino Uno, HC-SR04 ultrasonic sensor on sweeping servo, L298N motor driver; ESP32 dual-core FreeRTOS, SSD1306 OLED, WebSerial telemetry.
 - Skills: React, Next.js, Python, FastAPI, PyTorch, OpenCV, Three.js, C++ Arduino, HTML/CSS, Tailwind.
-- Contact: antriksh.codes@gmail.com, GitHub: https://github.com/Antrikshcodes, LinkedIn: https://www.linkedin.com/in/antriksh`
+- Contact: antriksh.codes@gmail.com, GitHub: https://github.com/Antrikshcodes, LinkedIn: https://www.linkedin.com/in/antriksh-codesss/`
 
 export default async function handler(req, res) {
   // Only accept POST requests
@@ -69,12 +69,17 @@ export default async function handler(req, res) {
     let endpoint = 'https://api.openai.com/v1/chat/completions'
     let model = 'gpt-4o-mini'
 
-    if (process.env.GROQ_API_KEY) {
-      endpoint = 'https://api.groq.com/openai/v1/chat/completions'
-      model = 'llama-3.3-70b-versatile'
-    } else if (process.env.OPENROUTER_API_KEY) {
-      endpoint = 'https://openrouter.ai/api/v1/chat/completions'
-      model = 'meta-llama/llama-3.1-8b-instruct'
+    if (!process.env.OPENAI_API_KEY) {
+      if (process.env.GROQ_API_KEY) {
+        endpoint = 'https://api.groq.com/openai/v1/chat/completions'
+        model = 'llama-3.3-70b-versatile'
+      } else if (process.env.GEMINI_API_KEY) {
+        endpoint = 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions'
+        model = 'gemini-2.5-flash'
+      } else if (process.env.OPENROUTER_API_KEY) {
+        endpoint = 'https://openrouter.ai/api/v1/chat/completions'
+        model = 'meta-llama/llama-3.1-8b-instruct'
+      }
     }
 
     const formattedMessages = [

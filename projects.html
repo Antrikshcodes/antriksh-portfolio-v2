@@ -156,7 +156,7 @@
     .project-stage { position: relative; z-index: 2; height: 100vh; height: 100svh; min-height: 660px; overflow: hidden; background: #101114; isolation: isolate; }
     #gl { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; touch-action: none; }
     #gl { display:none; }
-    .dom-card-track { position:absolute; inset:0; z-index:1; overflow:hidden; perspective:1200px; pointer-events:none; }
+    .dom-card-track { position:absolute; inset:0; z-index:1; overflow:hidden; perspective:1200px; pointer-events:auto; touch-action:pan-y; }
     .dom-project-card { position:absolute; left:50%; top:54%; width:clamp(150px, 18vw, 260px); aspect-ratio:.73; overflow:hidden; border:1px solid rgba(255,255,255,.22); background:#242126; box-shadow:0 28px 70px rgba(0,0,0,.42); transform:translate(-50%,-50%) translateX(var(--card-x,0px)) rotateY(var(--card-y,0deg)) translateZ(var(--card-z,0px)); transform-style:preserve-3d; transition:filter .25s,border-color .25s; pointer-events:auto; cursor:pointer; }
     .dom-project-card:hover { border-color:rgba(255,90,22,.82); filter:brightness(1.08); }
     .dom-project-card img { display:block; width:100%; height:100%; object-fit:cover; }
@@ -292,7 +292,6 @@
     </nav>
   </header>
   <section class="project-stage" id="work" aria-label="Selected projects">
-    <canvas id="gl" aria-label="Interactive 3D project stack"></canvas>
     <div class="stage-grain" aria-hidden="true"></div>
     <div class="stage-heading"><span class="section-kicker">01 / Selected work</span><h2>Things I’ve<br>Built</h2><p>Scroll, drag, or explore the index. Select a project to open its story.</p></div>
     <p class="stack-instruction"><b>↕</b> Scroll or drag to explore <span aria-hidden="true">·</span> Click a card to open</p>
@@ -314,19 +313,12 @@
       <div class="page-next" id="next-project" role="button" tabindex="0"><span>Next project</span><strong id="next-title"></strong><span aria-hidden="true">↗</span></div>
     </article>
   </section>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script>
     (() => {
-      const escapeSvg = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[char]));
       const projectImageSrc = src => location.protocol === 'file:' && typeof src === 'string' && src.startsWith('./projects/')
         ? src.replace('./projects/', './public/projects/')
         : src;
-      const projectPoster = (name, category, number) => {
-        const titleSize = Math.min(62, 760 / Math.max(1, name.length * .57));
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1100"><defs><linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#202126"/><stop offset="1" stop-color="#101114"/></linearGradient><radialGradient id="glow"><stop stop-color="#ff5a16" stop-opacity=".38"/><stop offset="1" stop-color="#ff5a16" stop-opacity="0"/></radialGradient></defs><rect width="900" height="1100" fill="url(#bg)"/><circle cx="710" cy="300" r="330" fill="url(#glow)"/><path d="M54 170H846M54 930H846" stroke="#ffffff" stroke-opacity=".13"/><circle cx="700" cy="470" r="208" fill="none" stroke="#ff7838" stroke-opacity=".18"/><circle cx="700" cy="470" r="142" fill="none" stroke="#ff7838" stroke-opacity=".28"/><path d="M550 470h300M700 320v300" stroke="#ff7838" stroke-opacity=".3"/><text x="56" y="115" fill="#ff9a68" font-family="monospace" font-size="22" letter-spacing="5">${escapeSvg(category.toUpperCase())}</text><text x="56" y="850" fill="#f7f7f7" font-family="Arial,sans-serif" font-weight="700" font-size="${titleSize}">${escapeSvg(name)}</text><text x="56" y="990" fill="#92949b" font-family="monospace" font-size="20" letter-spacing="5">ANTRIKSH / PROJECT ${escapeSvg(number)}</text><text x="786" y="105" fill="#ff7838" font-family="monospace" font-size="22">${escapeSvg(number)}</text></svg>`;
-        return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
-      };
       const projectData = [
         { name:'CONVERGE', category:'Civic tech', image:'./projects/converge-latest.jpg', fit:'cover', year:'2026', description:'A civic issue platform that groups nearby reports, tracks response deadlines, and verifies field work with photo evidence.', about:'Built for HackO’Ween with a team at Newton School of Technology. The product brings incident reporting and operator workflows into one map-led system. Antriksh worked on the FastAPI routing layer, spatial clustering, and the operator dashboard.', stack:'Next.js · FastAPI · Python · Geospatial clustering', repo:'https://github.com/srtkio/converge_trojans', live:'https://converge-web-ten.vercel.app' },
         { name:'Blindspot AI', category:'AI product research', image:'./projects/blindspot.png', year:'2026', description:'A product-validation platform that turns early ideas into ranked assumptions, interview questions, and relevant research resources.', about:'Blindspot AI helps student founders challenge product assumptions before building. Its backend stores versioned analyses, maps interview questions to assumptions, accepts evidence notes, and discovers relevant technical resources. The repository describes a backend prototype, not a finished public service.', stack:'Node.js · TypeScript · Express · PostgreSQL · Drizzle · Zod', repo:'https://github.com/Antrikshcodes/blindspot-ai' },
@@ -337,13 +329,23 @@
         { name:'Grantly', category:'Student tools', image:'./projects/grantly.svg', year:'2026', description:'A scholarship discovery and application tracker that helps students find opportunities and keep deadlines in view.', about:'A responsive scholarship platform with search and filters, eligibility details, saved opportunities, application tracking, and student-profile based matching. Student data and saved items persist locally in the browser.', stack:'Next.js · React · TypeScript · Tailwind CSS · Framer Motion', repo:'https://github.com/Antrikshcodes/Grantly' },
         { name:'CUSTODI', category:'Cybersecurity', image:'./projects/custodi.svg', year:'2026', description:'A privacy-first safety checker for suspicious job messages, recruiter links, and placement offers.', about:'CUSTODI analyzes messages and web addresses on the device, shows the exact evidence behind each risk score, and suggests a safer next step. The project includes an installable web app, Chrome extension, dashboard, and test lab.', stack:'TypeScript · React · Vite · PWA · Chrome Extension · Rule-based security', repo:'https://github.com/Antrikshcodes/Custodi' },
         { name:'After the Beginning', category:'Creative web', image:'./projects/after-the-beginning.svg', year:'2026', description:'An illustrated, scroll-driven journey through 230 million years of life on Earth.', about:'A single-page visual story that uses illustration, typography, and scrolling to guide visitors through a deep-time narrative. Built to run directly in the browser without a framework or build step.', stack:'HTML · CSS · JavaScript · Scroll storytelling', repo:'https://github.com/Antrikshcodes/after-the-beginning' },
-        { name:'Digital Resume', category:'Web & identity', image:'./projects/digital-resume.svg', year:'2026', description:'An interactive digital resume designed to make experience, projects, and skills easy to explore.', about:'A recruiter-focused personal site with an editorial visual system, a 3D hero, scroll-driven content, and a downloadable ATS-friendly resume.', stack:'React · TypeScript · Three.js · GSAP · ScrollTrigger', repo:'https://github.com/Antrikshcodes/resume-website' },
+        { name:'Digital Resume', category:'Web & identity', image:'./projects/digital-resume.svg', year:'2026', description:'An interactive digital resume designed to make experience, projects, and skills easy to explore.', about:'A recruiter-focused personal site with an editorial visual system, a 3D hero, scroll-driven content, and a downloadable ATS-friendly resume.', stack:'React · TypeScript · Three.js · GSAP · ScrollTrigger', repo:'https://github.com/Antrikshcodes/resume-website', live:'https://resume-website-two-kohl.vercel.app' },
         { name:'Obstacle Avoiding Robot', category:'Robotics', image:'./projects/obstacle-avoiding-robot.svg', year:'2026', description:'An autonomous rover that scans for obstacles and chooses a clear direction without remote control.', about:'The ESP32 robot uses an ultrasonic sensor on a servo turret to compare left and right paths, then drives two motors through an L298N controller. Its firmware includes filtered distance readings and recovery behavior for tight corners.', stack:'ESP32 · Arduino/C++ · HC-SR04 · SG90 servo · L298N', repo:'https://github.com/Antrikshcodes/obstacle-avoiding-robot' },
-        { name:'Sesame Robot', category:'Open-source robotics', image:'./projects/sesame-robot.svg', year:'2026', description:'An ESP32 quadruped robotics platform with printable parts, expressive movement, and an OLED face.', about:'A documented exploration of the open-source Sesame robot platform, including firmware, printable hardware, and motion sequences. The repository credits the original Sesame project to Dorian Todd.', stack:'ESP32 · Arduino/C++ · Servo motors · OLED · 3D printing', repo:'https://github.com/Antrikshcodes/sesame-robot' }
+        { name:'Sesame Robot', category:'Open-source robotics', image:'./projects/sesame-robot.svg', year:'2026', description:'An ESP32 quadruped robotics platform with printable parts, expressive movement, and an OLED face.', about:'A documented exploration of the open-source Sesame robot platform, including firmware, printable hardware, and motion sequences. The repository credits the original Sesame project to Dorian Todd.', stack:'ESP32 · Arduino/C++ · Servo motors · OLED · 3D printing', repo:'https://github.com/Antrikshcodes/sesame-robot' },
+        { name:'SWARM', category:'Robotics', image:'./projects/swarm-robotics-simulator.svg', year:'2026', description:'A 3D warehouse robot coordination arena where multiple autonomous agents navigate with zero collisions.', about:'SWARM is an interactive multi-robot warehouse coordination simulator featuring 3D Three.js visualization, collision-free path planning, deterministic replay, and a suite of 255 Vitest unit and integration tests.', stack:'Next.js 16 · React 19 · TypeScript · Three.js · React Three Fiber · Framer Motion', repo:'https://github.com/Antrikshcodes/swarm-robotics-simulator', live:'https://swarm-robotics-simulator.vercel.app' },
+        { name:'SiteGuard AI', category:'AI', image:'./projects/siteguard-ai.svg', year:'2026', description:'A local computer-vision safety system that turns construction footage into a timeline of PPE and proximity risks.', about:'Built for CodeBuild 2.0 (Open Innovation). SiteGuard AI analyzes construction site video on a local workstation to detect people, helmets, vests, restricted zones, and machinery proximity risks.', stack:'Python · Computer Vision · RF100 · Risk Timeline', repo:'https://github.com/Antrikshcodes/open-innovation-ps' },
+        { name:'Learnova', category:'Student tools', image:'./projects/learnova.svg', year:'2026', description:'An AI-powered study workspace pairing Google GenAI with persistent Supabase progress tracking.', about:'A responsive education platform built with Next.js, Google GenAI, Supabase authentication and storage, Radix UI primitives, and Framer Motion.', stack:'Next.js · TypeScript · Google GenAI · Supabase · Radix UI · Framer Motion', repo:'https://github.com/Antrikshcodes/education-ps', live:'https://learnova-amber.vercel.app' },
+        { name:'MediBridge AI', category:'AI', image:'./projects/medibridge-ai.svg', year:'2026', description:'A personal healthcare portal with a private medical PDF vault, appointment tracker, and medication schedules.', about:'MediBridge pairs Supabase authentication and user profiles with a private PDF medical library, saved doctor appointments, and structured medication schedules.', stack:'Next.js · TypeScript · Supabase · pdf-lib · Framer Motion', repo:'https://github.com/Antrikshcodes/healthcare-ps' },
+        { name:'RUVON STUDIO', category:'Web & identity', image:'./projects/ruvon-studio.svg', year:'2026', description:'A production agency website and founder lead-management platform for RUVON STUDIO.', about:'Built for RUVON STUDIO (ruvonstudio.tech) with Next.js 16, Supabase role-based founder auth, Zod-validated lead intake, and Google APIs integration.', stack:'Next.js 16 · TypeScript · Supabase · Zod · Google APIs · Motion', repo:'https://github.com/Antrikshcodes/ruvon-webpage', live:'https://ruvon-webpage.vercel.app' },
+        { name:'CHEETAH', category:'Creative web', image:'./projects/cheetah.svg', year:'2026', description:'An editorial, Pinterest-inspired visual discovery platform with a responsive masonry feed and live search.', about:'CHEETAH features a shortest-column masonry layout across 2–5 columns, instant "/" keyboard search across boards and creators, and a warm ivory and espresso design system.', stack:'React · TypeScript · Vite · Tailwind CSS · Framer Motion', repo:'https://github.com/Antrikshcodes/pinterest-lite' },
+        { name:'TrustLayer AI', category:'Cybersecurity', image:'./projects/trustlayer-ai.svg', year:'2026', description:'A placement and internship message checker that flags suspicious recruiter emails and explains risky phrases.', about:'Built for the Arthakram Rapid Prototyping Hackathon (PS 5 — "The Fake HR Email"). TrustLayer AI highlights risky phrases in emails, SMS, or WhatsApp messages and suggests safer next steps.', stack:'TypeScript · React · Cybersecurity UX', repo:'https://github.com/Antrikshcodes/Trustsheild-AI' },
+        { name:'LLM Text Pipeline', category:'AI', image:'./projects/llm-pipeline.svg', year:'2026', description:'An interactive educational platform visualizing how raw human text is normalized and tokenized for LLMs.', about:'Breaks down the linguistic and mathematical pipeline behind Large Language Models—from raw Unicode byte streams and whitespace/diacritic normalization to discrete token IDs.', stack:'Python · Unicode · NLP · Tokenization', repo:'https://github.com/Antrikshcodes/llm-pipeline-demo' },
+        { name:'MiniGoogle 1998', category:'Creative web', image:'./projects/minigoogle.svg', year:'2026', description:'A classroom search engine comparing keyword frequency against link-based ranking across a directed graph.', about:'Built to demonstrate the core insight behind early web search: comparing simple keyword-frequency scoring against link-based PageRank-style scoring across interconnected pages.', stack:'React · TypeScript · Graph Ranking · Lucide', repo:'https://github.com/Antrikshcodes/minigoogle' },
+        { name:'Neelkanth Dhaba', category:'Web & identity', image:'./projects/neelkanth-dhaba.svg', year:'2026', description:'A hospitality presentation demo blending North Indian highway dhaba heritage with luxury dining aesthetics.', about:'A client presentation demo crafted by RUVON STUDIO featuring a deep forest-green editorial palette, curated storytelling sections, and Framer Motion transitions.', stack:'React · JavaScript · Framer Motion · Brand Design', repo:'https://github.com/Antrikshcodes/neelkanth-dhaba' },
+        { name:'Weekwell', category:'Student tools', image:'./projects/weekwell.svg', year:'2026', description:'A calm, browser-based weekly timetable planner for classes, study sessions, and daily routines.', about:'A lightweight 7-day weekly grid with hourly time scales, week/Today navigation, and simple local controls to add, edit, and color-code activities.', stack:'HTML · CSS · JavaScript · LocalStorage', repo:'https://github.com/Antrikshcodes/weekwell' }
       ];
       const categories = ['All', ...new Set(projectData.map(p => p.category))];
       const stage = document.querySelector('.project-stage');
-      const canvas = document.getElementById('gl');
       const label = document.getElementById('label');
       const thumb = document.getElementById('thumb');
       thumb.src = projectImageSrc(thumb.getAttribute('src'));
@@ -373,10 +375,16 @@
       let domScroll = 0, domStart = 0, domOrigin = 0, domDragging = false, domOpened = false;
       function renderDomCards() {
         const cardStep = Math.min(230, Math.max(145, innerWidth * .17));
-        const center = domScroll / 25;
+        const activeCards = domCards.filter(c => c.on);
+        const total = activeCards.length;
+        const center = total ? (domScroll / 25) % total : 0;
         domCards.forEach(card => {
-          const total = projectData.length;
-          const relative = ((card.index - center + total * 1.5) % total + total) % total;
+          if (!card.on) {
+            card.node.style.display = 'none';
+            return;
+          }
+          const activeIdx = activeCards.indexOf(card);
+          const relative = ((activeIdx - center + total * 1.5) % total + total) % total;
           const signed = relative > total / 2 ? relative - total : relative;
           const x = signed * cardStep;
           const visible = Math.abs(x) < innerWidth * .78;
@@ -385,7 +393,24 @@
           card.node.style.setProperty('--card-y', `${signed * -5.5}deg`);
           card.node.style.setProperty('--card-z', `${-Math.abs(signed) * 34}px`);
           card.node.style.zIndex = String(100 - Math.round(Math.abs(signed) * 5));
-          card.node.style.opacity = card.on ? String(Math.max(.12, 1 - Math.abs(signed) * .14)) : '0';
+          card.node.style.opacity = String(Math.max(.12, 1 - Math.abs(signed) * .14));
+        });
+      }
+      function updateThumb(index) {
+        thumb.src = projectImageSrc(projectData[index].image);
+        thumb.alt = `${projectData[index].name} project preview`;
+      }
+      function fillPage(index) {
+        const p = projectData[index], next = projectData[(index + 1) % projectData.length];
+        pageTitle.textContent = p.name; pageDesc.textContent = p.description; pageAbout.textContent = p.about; pageStack.textContent = p.stack;
+        pageMeta.textContent = `${p.category}  /  ${p.year}  /  Antriksh Galhotra`;
+        pageImage.src = projectImageSrc(p.image); pageImage.alt = `${p.name} project preview`;
+        pageCount.textContent = `${String(index + 1).padStart(2, '0')} / ${String(projectData.length).padStart(2, '0')}`;
+        nextTitle.textContent = next.name; nextButton.dataset.index = (index + 1) % projectData.length;
+        pageLinks.replaceChildren();
+        [['Project link', p.live], ['Source code', p.repo]].forEach(([lbl, url]) => {
+          if (!url) return;
+          const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noreferrer'; a.textContent = lbl + ' ↗'; pageLinks.appendChild(a);
         });
       }
       function openDomProject(index) {
@@ -403,256 +428,31 @@
         const node=document.createElement('button'); node.type='button'; node.className='dom-project-card';
         const image=document.createElement('img'); image.src=projectImageSrc(project.image); image.alt=`${project.name} project preview`; image.loading=index>3?'lazy':'eager';
         const title=document.createElement('span'); title.textContent=project.name;
-        node.append(image,title); node.addEventListener('click',()=>openDomProject(index));
+        node.append(image,title); node.addEventListener('click',()=>{if(!domDragging)openDomProject(index);});
         node.addEventListener('pointerenter',()=>{updateThumb(index);label.textContent=project.name;});
         domTrack.appendChild(node); domCards.push({node,index,on:true});
       });
       categories.forEach(category=>{
         const count=category==='All'?projectData.length:projectData.filter(p=>p.category===category).length;
         const button=document.createElement('button');button.type='button';button.className='filter-chip'+(category==='All'?' active':'');button.innerHTML=`${category}<sup>${String(count).padStart(2,'0')}</sup>`;
-        button.addEventListener('click',()=>{chipsBox.querySelectorAll('.filter-chip').forEach(b=>b.classList.toggle('active',b===button));domCards.forEach(c=>{c.on=category==='All'||projectData[c.index].category===category;c.node.style.display=c.on?'':'none';});renderDomCards();});chipsBox.appendChild(button);
+        button.addEventListener('click',()=>{chipsBox.querySelectorAll('.filter-chip').forEach(b=>b.classList.toggle('active',b===button));domCards.forEach(c=>{c.on=category==='All'||projectData[c.index].category===category;});domScroll=0;renderDomCards();});chipsBox.appendChild(button);
       });
-      projectData.forEach((project,index)=>{const row=document.createElement('div');row.className='index-row';row.tabIndex=0;row.setAttribute('role','button');row.innerHTML=`<span class="index-no">${String(index+1).padStart(2,'0')}</span><strong>${project.name}</strong><span>${project.category}</span><span class="index-year">${project.year}</span>`;row.addEventListener('pointerenter',()=>{updateThumb(index);domScroll=index*25;renderDomCards();});row.addEventListener('click',()=>openDomProject(index));row.addEventListener('keydown',e=>{if(e.key==='Enter')openDomProject(index);});indexBox.appendChild(row);});
+      projectData.forEach((project,index)=>{const row=document.createElement('div');row.className='index-row';row.tabIndex=0;row.setAttribute('role','button');row.innerHTML=`<span class="index-no">${String(index+1).padStart(2,'0')}</span><strong>${project.name}</strong><span>${project.category}</span><span class="index-year">${project.year}</span>`;row.addEventListener('pointerenter',()=>{updateThumb(index);const activeCards=domCards.filter(c=>c.on);const pos=activeCards.findIndex(c=>c.index===index);if(pos>=0){domScroll=pos*25;renderDomCards();}});row.addEventListener('click',()=>openDomProject(index));row.addEventListener('keydown',e=>{if(e.key==='Enter')openDomProject(index);});indexBox.appendChild(row);});
       homeButton.addEventListener('click',e=>{e.preventDefault();closeDomProject();});
       nextButton.addEventListener('click',()=>{const index=Number(nextButton.dataset.index||0);fillPage(index);page.scrollTop=0;});
       nextButton.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')nextButton.click();});
       indexButton.addEventListener('click',()=>{const show=!indexBox.classList.contains('visible');indexBox.classList.toggle('visible',show);indexButton.classList.toggle('active',show);overviewButton.classList.toggle('active',!show);});
       overviewButton.addEventListener('click',()=>{indexBox.classList.remove('visible');indexButton.classList.remove('active');overviewButton.classList.add('active');});
       stage.addEventListener('wheel',e=>{if(!domOpened){domScroll+=(e.deltaY+e.deltaX)/20;renderDomCards();}},{passive:true});
-      domTrack.addEventListener('pointerdown',e=>{domStart=e.clientX;domOrigin=domScroll;domDragging=false;domTrack.setPointerCapture?.(e.pointerId);});
+      domTrack.addEventListener('pointerdown',e=>{domStart=e.clientX;domOrigin=domScroll;domDragging=false;});
       domTrack.addEventListener('pointermove',e=>{if(e.buttons){if(Math.abs(e.clientX-domStart)>5)domDragging=true;if(domDragging){domScroll=domOrigin-(e.clientX-domStart);renderDomCards();}}});
+      window.addEventListener('pointerup',()=>{if(domDragging)requestAnimationFrame(()=>{domDragging=false;});});
       window.addEventListener('keydown',e=>{if(e.key==='Escape')closeDomProject();if(!domOpened&&(e.key==='ArrowRight'||e.key==='ArrowDown')){domScroll+=12;renderDomCards();}if(!domOpened&&(e.key==='ArrowLeft'||e.key==='ArrowUp')){domScroll-=12;renderDomCards();}});
       window.addEventListener('resize',renderDomCards,{passive:true});
       renderDomCards(); updateThumb(0);
       const requestedProject=new URLSearchParams(location.search).get('project');
-      if(requestedProject!==null&&Number.isInteger(Number(requestedProject))&&Number(requestedProject)>=0&&Number(requestedProject)<projectData.length)openDomProject(Number(requestedProject));
-      return;
-
-      const REPEAT = 3, GAP = .375, CARD_W = 1.38, CARD_H = 1.9;
-      const scene = new THREE.Scene();
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias:true, alpha:false });
-      renderer.setClearColor(0x17120f, 1);
-      renderer.outputEncoding = THREE.sRGBEncoding;
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      const camera = new THREE.PerspectiveCamera(5, 1, .1, 1000);
-      const world = new THREE.Group(); scene.add(world);
-      const raycaster = new THREE.Raycaster();
-      const pointer = new THREE.Vector2(-1, -1);
-      const cards = [];
-      const textures = [];
-      const mouse = { x:-1, y:-1, down:false, startX:0, startY:0, originX:0, originY:0, dragX:0, dragY:0, dragging:false };
-      const scroll = { current:0, previous:0 };
-      const intro = { x:-20 };
-      let activeFilter = 'All', hovered = null, opened = null, ready = false, M = 0;
-      let aspect = 1;
-      const wrap = (min, max, value) => ((value - min) % (max - min) + (max - min)) % (max - min) + min;
-      const placeCamera = () => { aspect = innerWidth / innerHeight; camera.position.set(0, 100 / 7.5, aspect < 1 ? 55 : 35); camera.lookAt(0,0,0); };
-
-      function coverDraw(ctx, image, size, fit='cover') {
-        const scale = fit === 'contain'
-          ? Math.min(size / image.naturalWidth, size / image.naturalHeight)
-          : Math.max(size / image.naturalWidth, size / image.naturalHeight);
-        const w = image.naturalWidth * scale, h = image.naturalHeight * scale;
-        if (fit === 'contain') { ctx.fillStyle = '#101114'; ctx.fillRect(0, 0, size, size); }
-        ctx.drawImage(image, (size - w) / 2, (size - h) / 2, w, h);
-      }
-      function makeTextures(project, index) {
-        return new Promise(resolve => {
-          const image = new Image();
-          image.onload = () => {
-            const sharp = document.createElement('canvas'); sharp.width = sharp.height = 512;
-            coverDraw(sharp.getContext('2d'), image, 512, project.fit);
-            const blur = document.createElement('canvas'); blur.width = blur.height = 32;
-            blur.getContext('2d').drawImage(sharp, 0, 0, 32, 32);
-            const sharpTex = new THREE.CanvasTexture(sharp), blurTex = new THREE.CanvasTexture(blur);
-            [sharpTex, blurTex].forEach(tex => { tex.encoding = THREE.sRGBEncoding; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter; tex.generateMipmaps = false; tex.needsUpdate = true; });
-            resolve({ sharp:sharpTex, blur:blurTex });
-          };
-          image.onerror = () => {
-            const fallback = document.createElement('canvas'); fallback.width = fallback.height = 512;
-            const c = fallback.getContext('2d'); c.fillStyle = ['#cf4d1c','#635348','#b7a38f','#332b26','#a6522b','#75644f'][index]; c.fillRect(0,0,512,512);
-            c.fillStyle = '#f4eee8'; c.font = '500 42px sans-serif'; c.fillText(project.name, 28, 260);
-            const sharpTex = new THREE.CanvasTexture(fallback); sharpTex.minFilter = THREE.LinearFilter; sharpTex.magFilter = THREE.LinearFilter; sharpTex.generateMipmaps = false;
-            resolve({ sharp:sharpTex, blur:sharpTex });
-          };
-          image.src = projectImageSrc(project.image);
-        });
-      }
-      function createMaterial(tex) {
-        return new THREE.MeshBasicMaterial({
-          map:tex.sharp, color:0xffffff, transparent:false, opacity:1,
-          depthWrite:true, side:THREE.DoubleSide, toneMapped:false
-        });
-      }
-      async function buildCards() {
-        const allTextures = await Promise.all(projectData.map(makeTextures));
-        textures.push(...allTextures);
-        const cardMaterials = [];
-        for (let repeat=0; repeat<REPEAT; repeat++) {
-          projectData.forEach((project, projectIndex) => {
-            const geometry = new THREE.PlaneGeometry(CARD_W, CARD_H);
-            const material = createMaterial(allTextures[projectIndex]);
-            cardMaterials.push(material);
-            const mesh = new THREE.Mesh(geometry, material);
-            const inner = new THREE.Group(); inner.add(mesh);
-            const hit = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
-            hit.scale.x = 1.5; hit.userData.projectIndex = projectIndex;
-            const holder = new THREE.Group(); holder.add(inner, hit); world.add(holder);
-            cards.push({ project, projectIndex, repeat, mesh, hit, inner, holder, order:0, visK:0, on:true });
-          });
-        }
-        makeControls(); makeIndex();
-        ready = true;
-        gsap.fromTo(cardMaterials, { opacity:0 }, { opacity:1, duration:1.1, ease:'power2.out', stagger:.035 });
-        gsap.to(intro, { x:0, duration:2, ease:'expo.out' });
-        gsap.fromTo(world.scale, {x:.825,y:.825,z:.825}, {x:1,y:1,z:1,duration:1,ease:'expo.out',delay:.25});
-        updateThumb(2);
-        const requestedProject = new URLSearchParams(location.search).get('project');
-        const requestedIndex = requestedProject === null ? -1 : Number(requestedProject);
-        if (Number.isInteger(requestedIndex) && requestedIndex >= 0 && requestedIndex < projectData.length) {
-          gsap.delayedCall(1.3, () => openProject(requestedIndex));
-        }
-      }
-      function makeControls() {
-        categories.forEach(category => {
-          const count = category === 'All' ? projectData.length : projectData.filter(p=>p.category===category).length;
-          const button = document.createElement('button'); button.type='button'; button.className='filter-chip'+(category==='All'?' active':'');
-          button.innerHTML = `${category}<sup>${String(count).padStart(2,'0')}</sup>`;
-          button.addEventListener('click', () => {
-            activeFilter=category;
-            chipsBox.querySelectorAll('.filter-chip').forEach(b=>b.classList.toggle('active',b===button));
-            cards.forEach(card=>{ card.on=category==='All'||card.project.category===category; });
-            cards.filter(c=>c.on).forEach((c,k)=>{ c.order=k; });
-          });
-          chipsBox.appendChild(button);
-        });
-      }
-      function makeIndex() {
-        projectData.forEach((project,index)=>{
-          const row=document.createElement('div'); row.className='index-row'; row.tabIndex=0; row.setAttribute('role','button');
-          row.innerHTML=`<span class="index-no">${String(index+1).padStart(2,'0')}</span><strong>${project.name}</strong><span>${project.category}</span><span class="index-year">${project.year}</span>`;
-          row.addEventListener('pointerenter',()=>{ updateThumb(index); scroll.current=index*25; });
-          row.addEventListener('click',()=>openProject(index));
-          row.addEventListener('keydown',e=>{if(e.key==='Enter')openProject(index);});
-          indexBox.appendChild(row);
-        });
-      }
-      function updateThumb(index) { thumb.src=projectImageSrc(projectData[index].image); thumb.alt=`${projectData[index].name} project preview`; }
-      function fillPage(index) {
-        const p=projectData[index], next=projectData[(index+1)%projectData.length];
-        pageTitle.textContent=p.name; pageDesc.textContent=p.description; pageAbout.textContent=p.about; pageStack.textContent=p.stack;
-        pageMeta.textContent=`${p.category}  /  ${p.year}  /  Antriksh Galhotra`;
-        pageImage.src=projectImageSrc(p.image); pageImage.alt=`${p.name} project preview`;
-        pageCount.textContent=`${String(index+1).padStart(2,'0')} / ${String(projectData.length).padStart(2,'0')}`;
-        nextTitle.textContent=next.name; nextButton.dataset.index=(index+1)%projectData.length;
-        pageLinks.replaceChildren();
-        [['Project link',p.live],['Source code',p.repo]].forEach(([label,url])=>{if(!url)return;const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noreferrer';a.textContent=label+' ↗';pageLinks.appendChild(a);});
-      }
-      function openProject(index) {
-        if (!ready || opened) return;
-        const card=cards.find(c=>c.projectIndex===index && c.on) || cards.find(c=>c.projectIndex===index);
-        if (!card) return;
-        card.filterWasOn=card.on; card.on=true; card.visK=1;
-        opened=card; hovered=null; document.body.classList.remove('hov'); document.body.classList.add('project-open');
-        label.style.opacity=0; cards.forEach(c=>{c.holder.visible=c===card;});
-        card.inner.position.set(0,0,0);
-        gsap.to(card.holder.position,{x:0,z:0,duration:.83,ease:'expo.out'});
-        gsap.to(card.holder.rotation,{y:0,duration:1.25,ease:'expo.inOut'});
-        gsap.to(camera.position,{x:0,y:0,z:innerWidth<640?35:30,duration:1.25,ease:'expo.inOut',onUpdate:()=>camera.lookAt(0,0,0),onComplete:()=>{
-          fillPage(index); page.scrollTop=0; page.classList.add('visible');
-          gsap.fromTo(page,{opacity:0},{opacity:1,duration:.5,ease:'power1.inOut'});
-          card.holder.visible=false;
-        }});
-      }
-      function closeProject() {
-        if(!opened)return;
-        const card=opened;
-        gsap.killTweensOf([camera.position,card.holder.position,card.holder.rotation,page]);
-        gsap.to(page,{opacity:0,duration:.25,ease:'power1.inOut',onComplete:()=>{
-          page.classList.remove('visible'); page.style.opacity=''; document.body.classList.remove('project-open');
-          opened=null; cards.forEach(c=>{c.holder.visible=true;});
-          if(card.filterWasOn===false)card.on=false; delete card.filterWasOn;
-          card.holder.position.set(0,0,0); card.holder.rotation.set(0,-Math.PI/6,0);
-          placeCamera(); intro.x=-20; gsap.to(intro,{x:0,duration:1.5,ease:'expo.out'});
-        }});
-      }
-      function nextProject() {
-        const index=Number(nextButton.dataset.index||0);
-        gsap.to(page,{opacity:0,duration:.25,ease:'power1.inOut',onComplete:()=>{
-          fillPage(index); page.scrollTop=0; gsap.to(page,{opacity:1,duration:.5,ease:'power1.inOut'});
-        }});
-      }
-      function resize() {
-        const r=stage.getBoundingClientRect();
-        renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);
-        camera.aspect=Math.max(1,r.width)/Math.max(1,r.height); camera.updateProjectionMatrix();
-        if(!opened)placeCamera();
-      }
-      function layout() {
-        M += ((mouse.dragX-mouse.dragY)-M)*.1;
-        scroll.previous += (scroll.current-scroll.previous)*.15;
-        const visible=cards.filter(c=>c.on), N=Math.max(visible.length,1), len=Math.max(N,24), F=len*GAP/2, step=len/N;
-        visible.forEach((c,k)=>c.order=k*step);
-        const J=scroll.previous/25-M/100+intro.x;
-        cards.forEach(c=>{
-          c.visK += ((c.on?1:0)-c.visK)*.12;
-          if(opened)return;
-          const x=wrap(-F,F,(c.order-J)*GAP);
-          c.holder.position.set(x,x*.19,-x*aspect*1.5);
-          c.holder.rotation.set(0,-Math.PI/6,0);
-          c.holder.visible=c.visK>.02 && Math.abs(x)<7.2;
-          c.hit.visible=c.holder.visible && c.on;
-        });
-      }
-      function pick() {
-        if(!ready||opened||mouse.dragging||mouse.x<0||mouse.y<0)return setHover(null);
-        raycaster.setFromCamera(pointer,camera);
-        const hits=raycaster.intersectObjects(cards.filter(c=>c.holder.visible&&c.on).map(c=>c.hit),false);
-        setHover(hits.length?cards.find(c=>c.hit===hits[0].object):null);
-      }
-      function setHover(card) {
-        if(hovered===card)return;
-        if(hovered)gsap.to(hovered.inner.position,{x:0,y:0,duration:.5,ease:'expo.out'});
-        hovered=card;
-        if(card){gsap.to(card.inner.position,{x:.45,y:-.08,duration:.5,ease:'expo.out'});document.body.classList.add('hov');label.textContent=card.project.name;updateThumb(card.projectIndex);}
-        else document.body.classList.remove('hov');
-      }
-      function frame() {
-        requestAnimationFrame(frame);
-        if(!renderer.getContext().isContextLost()) { layout(); pick(); renderer.render(scene,camera); }
-      }
-      canvas.addEventListener('pointermove',e=>{
-        const r=canvas.getBoundingClientRect(); mouse.x=e.clientX; mouse.y=e.clientY;
-        pointer.x=((e.clientX-r.left)/r.width)*2-1; pointer.y=-((e.clientY-r.top)/r.height)*2+1;
-        label.style.transform=`translate(${e.clientX+14}px,${e.clientY+12}px)`;
-        if(mouse.down){
-          if(!mouse.dragging && Math.hypot(e.clientX-mouse.startX,e.clientY-mouse.startY)>3){mouse.dragging=true;document.body.classList.add('drag');gsap.to(world.scale,{x:.825,y:.825,z:.825,duration:.75,ease:'expo.out'});}
-          if(mouse.dragging){mouse.dragX=mouse.originX+(e.clientX-mouse.startX);mouse.dragY=mouse.originY+(e.clientY-mouse.startY);}
-        }
-        label.style.opacity=hovered&&!mouse.dragging?1:0;
-      });
-      canvas.addEventListener('pointerdown',e=>{if(opened)return;mouse.down=true;mouse.startX=e.clientX;mouse.startY=e.clientY;mouse.originX=mouse.dragX;mouse.originY=mouse.dragY;canvas.setPointerCapture?.(e.pointerId);});
-      canvas.addEventListener('pointerup',e=>{
-        if(!mouse.down)return; mouse.down=false;
-        if(mouse.dragging){mouse.dragging=false;document.body.classList.remove('drag');gsap.to(world.scale,{x:1,y:1,z:1,duration:.75,ease:'expo.out'});}
-        else if(hovered)openProject(hovered.projectIndex);
-      });
-      canvas.addEventListener('pointercancel',()=>{mouse.down=false;mouse.dragging=false;document.body.classList.remove('drag');gsap.to(world.scale,{x:1,y:1,z:1,duration:.4,ease:'expo.out'});});
-      canvas.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-1;pointer.set(-1,-1);setHover(null);label.style.opacity=0;});
-      stage.addEventListener('wheel',e=>{if(ready&&!opened)scroll.current+=(e.deltaY+e.deltaX)/20;},{passive:true});
-      document.addEventListener('keydown',e=>{
-        if(e.key==='Escape'){closeProject();return;}
-        if(opened)return;
-        if(e.key==='ArrowRight'||e.key==='ArrowDown')scroll.current+=12;
-        if(e.key==='ArrowLeft'||e.key==='ArrowUp')scroll.current-=12;
-      });
-      homeButton.addEventListener('click',e=>{e.preventDefault();closeProject();});
-      nextButton.addEventListener('click',nextProject);
-      nextButton.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')nextProject();});
-      indexButton.addEventListener('click',()=>{const show=!indexBox.classList.contains('visible');indexBox.classList.toggle('visible',show);indexButton.classList.toggle('active',show);overviewButton.classList.toggle('active',!show);});
-      overviewButton.addEventListener('click',()=>{indexBox.classList.remove('visible');indexButton.classList.remove('active');overviewButton.classList.add('active');});
-      window.addEventListener('resize',resize,{passive:true});
-      resize(); frame(); buildCards();
+      const requestedIndex=requestedProject!==null&&requestedProject!==''?Number(requestedProject):-1;
+      if(Number.isInteger(requestedIndex)&&requestedIndex>=0&&requestedIndex<projectData.length)openDomProject(requestedIndex);
     })();
   </script>
 </body>
