@@ -193,6 +193,9 @@
     .journey-current .phase { color:var(--orange); font:10px "DM Mono",ui-monospace,monospace; letter-spacing:.18em; text-transform:uppercase; }
     .journey-current .journey-badge { display:inline-block; margin-top:12px; padding:5px 10px; border:1px solid rgba(255,90,22,.45); border-radius:999px; background:rgba(255,90,22,.1); color:#ffb38a; font:9px "DM Mono",ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
     .journey-current .journey-badge:empty { display:none; }
+    .journey-current .journey-link { display:inline-flex; align-items:center; gap:6px; margin:12px 0 0 8px; padding:5px 11px; border:1px solid rgba(255,255,255,.2); border-radius:999px; color:var(--ink); text-decoration:none; font:9px "DM Mono",ui-monospace,monospace; letter-spacing:.1em; text-transform:uppercase; transition:border-color .2s,color .2s; }
+    .journey-current .journey-link:hover { border-color:var(--orange); color:var(--orange); }
+    .journey-current .journey-link[hidden] { display:none; }
     .journey-current h3 { margin:13px 0 9px; font-size:clamp(27px,4vw,48px); line-height:.98; letter-spacing:-.065em; font-weight:500; }
     .journey-current p { max-width:460px; margin:0 auto; color:rgba(245,239,226,.78); font-size:13px; line-height:1.7; }
     .journey-timeline { position:absolute; z-index:5; left:0; right:0; bottom:0; height:24%; min-height:198px; overflow:hidden; padding:0 var(--gutter) 22px; }
@@ -452,6 +455,7 @@
         <h3 id="journey-current-title">Started Coding with Scratch</h3>
         <p id="journey-current-description">Began my programming journey with Scratch, exploring game development and the fundamentals of programming.</p>
         <span class="journey-badge" id="journey-current-badge"></span>
+        <a class="journey-link" id="journey-current-link" href="#" target="_blank" rel="noreferrer" hidden></a>
       </div>
       <div class="journey-timeline" aria-label="Scroll through journey milestones">
         <div class="journey-timeline-row" id="journey-timeline-row">
@@ -673,6 +677,7 @@
       const currentDescription = document.getElementById('journey-current-description');
       const currentPhase = document.getElementById('journey-phase');
       const currentBadge = document.getElementById('journey-current-badge');
+      const currentLink = document.getElementById('journey-current-link');
       const backYear = document.getElementById('journey-back-year');
       const journeyCounter = document.getElementById('journey-counter');
       let journeyFrame=0,activeJourney=-1;
@@ -694,6 +699,7 @@
           currentTitle.textContent=item.querySelector('h3').textContent;
           currentDescription.textContent=item.querySelector('p').textContent;
           if(currentBadge)currentBadge.textContent=item.dataset.badge||'';
+          if(currentLink){if(item.dataset.link){currentLink.href=item.dataset.link;currentLink.textContent=(item.dataset.linkLabel||'Visit project')+' ↗';currentLink.hidden=false;}else{currentLink.hidden=true;}}
           journeyCounter.textContent=`${String(index+1).padStart(2,'0')} / ${String(milestones.length).padStart(2,'0')}`;
         }
       }
