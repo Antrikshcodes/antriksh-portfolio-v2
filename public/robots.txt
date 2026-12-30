@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /assets/
 
-Sitemap: https://antriksh.dev/sitemap.xml
+Sitemap: https://antiksh-portfolio.vercel.app/sitemap.xml
